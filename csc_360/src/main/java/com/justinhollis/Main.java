@@ -4,7 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Console entry point for the brain-training application.
+ */
 public class Main {
+    /**
+     * Runs the interactive game-selection and result-reporting flow.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         ResultRepository repository = new FileResultRepository("brain-games-results.tsv");
         GameManager gameManager = new GameManager(repository);
