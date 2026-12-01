@@ -9,6 +9,7 @@ The application includes the following games:
 - **Reaction Time:** Measures how quickly a player responds after a visual prompt.
 - **Number Memory:** Displays a number for the player to remember and challenges them to enter it correctly as the difficulty level increases.
 - **Sequence Memory:** Presents a sequence of values and asks the player to repeat the sequence in the correct order.
+- **Letter Memory:** Displays a string of letters and asks the player to type it back; each successful round adds one letter.
 
 During a game, the application tracks the player's score, score unit, duration, and date played. Results are stored locally and can be used to calculate average scores, personal bests, and the total number of games played.
 
@@ -29,7 +30,7 @@ This structure allows the GUI and game implementations to remain independent fro
 
 - Graphical menu for selecting available games
 - Interactive game screens with clear instructions and feedback
-- Progressive difficulty for number and sequence memory games
+- Progressive difficulty for number, sequence, and letter memory games
 - Reaction-time measurement for the response game
 - Persistent game history
 - Personal-best and average-score displays

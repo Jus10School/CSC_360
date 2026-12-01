@@ -20,7 +20,8 @@ public class Main {
 
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("Brain Training Application");
-            System.out.println("Choose a game: 1) Reaction time  2) Number memory  3) Sequence memory");
+            System.out.println("Choose a game: 1) Reaction time  2) Number memory"
+                    + "  3) Sequence memory  4) Letter memory");
             String choice = scanner.nextLine().trim();
 
             BrainGame game;
@@ -33,6 +34,9 @@ public class Main {
                     break;
                 case "3":
                     game = new SequenceMemoryGame();
+                    break;
+                case "4":
+                    game = new LetterMemoryGame();
                     break;
                 default:
                     System.out.println("Invalid game selection.");
@@ -60,6 +64,15 @@ public class Main {
                     }
                     System.out.println("Correct! The next round is harder.");
                     sequenceGame.startGame();
+                }
+            } else if (game instanceof LetterMemoryGame) {
+                LetterMemoryGame letterGame = (LetterMemoryGame) game;
+                while (!letterGame.isGameComplete()) {
+                    if (!letterGame.checkAnswer(scanner.nextLine().trim())) {
+                        break;
+                    }
+                    System.out.println("Correct! The next round is harder.");
+                    letterGame.startGame();
                 }
             }
 
