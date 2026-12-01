@@ -12,9 +12,22 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 
+/**
+ * File-based implementation of {@link ResultRepository}.
+ *
+ * <p>Results are stored as UTF-8, tab-separated text. The game name is Base64
+ * encoded to keep the first field unambiguous. Each row contains game name,
+ * score, score unit, duration, and ISO-8601 play date.</p>
+ */
 public class FileResultRepository implements ResultRepository {
     private final String filePath;
 
+    /**
+     * Creates a repository that reads and writes the supplied file.
+     *
+     * @param filePath path to the tab-separated result file
+     * @throws IllegalArgumentException if {@code filePath} is empty
+     */
     public FileResultRepository(String filePath) {
         if (filePath == null || filePath.trim().isEmpty()) {
             throw new IllegalArgumentException("File path cannot be empty.");
@@ -22,6 +35,13 @@ public class FileResultRepository implements ResultRepository {
         this.filePath = filePath;
     }
 
+    /**
+     * Appends a result to the configured file.
+     *
+     * @param result result to append
+     * @throws IllegalArgumentException if {@code result} is {@code null}
+     * @throws java.io.UncheckedIOException if the file cannot be written
+     */
     @Override
     public void saveResult(GameResult result) {
         if (result == null) {
@@ -48,6 +68,13 @@ public class FileResultRepository implements ResultRepository {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * @return all valid rows in the configured file
+     * @throws java.io.UncheckedIOException if the file cannot be read
+     * @throws IllegalStateException if a row has an invalid format or value
+     */
     @Override
     public List<GameResult> getAllResults() {
         Path path = Paths.get(filePath);

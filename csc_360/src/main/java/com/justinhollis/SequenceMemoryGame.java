@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * Presents progressively longer integer sequences for the player to recall.
+ *
+ * <p>The first round contains three values. Each successful round adds one
+ * value, and the score is the number of completed rounds.</p>
+ */
 public class SequenceMemoryGame implements BrainGame {
     private List<Integer> sequence;
     private int level = 1;
@@ -11,11 +17,22 @@ public class SequenceMemoryGame implements BrainGame {
     private boolean complete;
     private boolean correct;
 
+    /**
+     * Gets the fixed name used to identify this game.
+     *
+     * @return {@code "Sequence Memory"}
+     */
     @Override
     public String getGameName() {
         return "Sequence Memory";
     }
 
+    /**
+     * Starts or advances a round and displays the sequence.
+     *
+     * @throws IllegalStateException if an answer is still pending, the game is
+     *         complete, or the display sequence is interrupted
+     */
     @Override
     public void startGame() {
         if (complete || sequence != null) {
@@ -42,6 +59,14 @@ public class SequenceMemoryGame implements BrainGame {
         System.out.print("\n".repeat(20));
     }
 
+    /**
+     * Checks the player's sequence for the current round.
+     *
+     * @param answer sequence entered by the player
+     * @return {@code true} for a correct sequence; {@code false} otherwise
+     * @throws IllegalArgumentException if {@code answer} is {@code null}
+     * @throws IllegalStateException if no round is awaiting an answer
+     */
     public boolean checkSequence(List<Integer> answer) {
         if (sequence == null || complete) {
             throw new IllegalStateException("The game is not accepting an answer.");
@@ -59,11 +84,22 @@ public class SequenceMemoryGame implements BrainGame {
         return correct;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * @return {@code true} after an incorrect sequence ends the game
+     */
     @Override
     public boolean isGameComplete() {
         return complete;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * @return a result containing the number of completed rounds as points
+     * @throws IllegalStateException if the game is not complete
+     */
     @Override
     public GameResult getResult() {
         if (!complete) {
