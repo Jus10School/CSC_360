@@ -25,10 +25,10 @@ public class LetterMemoryGame implements BrainGame {
     }
 
     /**
-     * Starts or advances a round and displays the letters to memorize.
+     * Starts or advances a round and generates the letters to memorize.
      *
-     * @throws IllegalStateException if an answer is still pending, the game is
-     *         complete, or the display wait is interrupted
+     * @throws IllegalStateException if an answer is still pending or the game
+     *         is complete
      */
     @Override
     public void startGame() {
@@ -45,15 +45,19 @@ public class LetterMemoryGame implements BrainGame {
             startedAt = System.nanoTime();
         }
 
-        System.out.println("Memorize this string: " + letters);
-        try {
-            Thread.sleep(2500L);
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Letter memory game was interrupted.", exception);
+    }
+
+    /**
+     * Gets the letters for the current round.
+     *
+     * @return the letters to memorize
+     * @throws IllegalStateException if no round is awaiting an answer
+     */
+    public String getCurrentLetters() {
+        if (letters == null || complete) {
+            throw new IllegalStateException("There are no letters to memorize.");
         }
-        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-        System.out.print("Enter the string: ");
+        return letters;
     }
 
     /**
@@ -72,7 +76,7 @@ public class LetterMemoryGame implements BrainGame {
             throw new IllegalArgumentException("Answer cannot be null.");
         }
 
-        if (letters.equals(answer.trim())) {
+        if (letters.equalsIgnoreCase(answer.trim())) {
             level++;
             letters = null;
             return true;

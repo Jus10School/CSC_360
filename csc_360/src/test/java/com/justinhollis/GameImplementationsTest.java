@@ -15,9 +15,12 @@ class GameImplementationsTest {
         assertEquals("Reaction Time", game.getGameName());
         assertFalse(game.isGameComplete());
         assertThrows(IllegalStateException.class, game::recordResponse);
+        assertThrows(IllegalStateException.class, game::beginResponseWindow);
         assertThrows(IllegalStateException.class, game::getResult);
 
         game.startGame();
+        game.beginResponseWindow();
+        assertThrows(IllegalStateException.class, game::beginResponseWindow);
         game.recordResponse();
 
         assertTrue(game.isGameComplete());
@@ -36,6 +39,7 @@ class GameImplementationsTest {
         assertThrows(IllegalStateException.class, game::getResult);
 
         game.startGame();
+        assertEquals(3, game.getCurrentNumber().length());
         assertThrows(IllegalArgumentException.class, () -> game.checkAnswer(null));
         assertFalse(game.checkAnswer("definitely-not-the-number"));
 
@@ -55,6 +59,7 @@ class GameImplementationsTest {
         assertThrows(IllegalStateException.class, game::getResult);
 
         game.startGame();
+        assertEquals(3, game.getCurrentSequence().size());
         assertThrows(IllegalArgumentException.class, () -> game.checkSequence(null));
         assertFalse(game.checkSequence(List.of(-1, -2, -3)));
 

@@ -26,10 +26,10 @@ public class NumberMemoryGame implements BrainGame {
     }
 
     /**
-     * Starts or advances a round and displays the number to memorize.
+     * Starts or advances a round and generates the number to memorize.
      *
-     * @throws IllegalStateException if an answer is still pending, the game is
-     *         complete, or the display wait is interrupted
+     * @throws IllegalStateException if an answer is still pending or the game
+     *         is complete
      */
     @Override
     public void startGame() {
@@ -44,15 +44,19 @@ public class NumberMemoryGame implements BrainGame {
         if (startedAt == 0L) {
             startedAt = System.nanoTime();
         }
-        System.out.println("Memorize this number: " + number);
-        try {
-            Thread.sleep(2500L);
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Number memory game was interrupted.", exception);
+    }
+
+    /**
+     * Gets the number for the current round.
+     *
+     * @return the number to memorize
+     * @throws IllegalStateException if no round is awaiting an answer
+     */
+    public String getCurrentNumber() {
+        if (number == null || complete) {
+            throw new IllegalStateException("There is no number to memorize.");
         }
-        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-        System.out.print("Enter the number: ");
+        return number;
     }
 
     /**
