@@ -17,6 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -28,6 +29,8 @@ import javafx.util.Duration;
 public class App extends Application {
     private static final String BACKGROUND_COLOR = "#f3f5f9";
     private static final String PRIMARY_COLOR = "#3157a4";
+    private static final List<String> GAME_NAMES = List.of(
+            "Reaction Time", "Number Memory", "Sequence Memory", "Letter Memory");
 
     private final ResultRepository repository =
             new FileResultRepository("brain-games-results.tsv");
@@ -94,8 +97,60 @@ public class App extends Application {
 
         Label history = new Label("Games played: " + gameManager.getGameHistory().size());
         history.setStyle("-fx-text-fill: #58657a;");
-        content.getChildren().addAll(title, subtitle, gameButtons, history);
+        Button statisticsButton = new Button("Statistics");
+        statisticsButton.setPrefWidth(200);
+        statisticsButton.setPrefHeight(40);
+        statisticsButton.setStyle("-fx-font-size: 15px; -fx-background-color: " + PRIMARY_COLOR
+                + "; -fx-text-fill: white; -fx-background-radius: 6px;");
+        statisticsButton.setOnAction(event -> stage.getScene().setRoot(createStatisticsView()));
+        content.getChildren().addAll(title, subtitle, gameButtons, statisticsButton, history);
         return content;
+    }
+
+    private Parent createStatisticsView() {
+        VBox content = new VBox(22);
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(36));
+        content.setStyle("-fx-background-color: " + BACKGROUND_COLOR + ";");
+
+        Label title = new Label("Game Statistics");
+        title.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1d2b45;");
+        GridPane table = new GridPane();
+        table.setHgap(28);
+        table.setVgap(16);
+        table.setPadding(new Insets(22));
+        table.setStyle("-fx-background-color: white; -fx-background-radius: 10px;");
+        table.add(tableLabel("Game", true), 0, 0);
+        table.add(tableLabel("Times played", true), 1, 0);
+        table.add(tableLabel("Average score", true), 2, 0);
+
+        for (int i = 0; i < GAME_NAMES.size(); i++) {
+            String gameName = GAME_NAMES.get(i);
+            int gamesPlayed = statistics.getGamesPlayed(gameName);
+            GameResult best = statistics.getPersonalBest(gameName);
+            String averageScore = gamesPlayed == 0
+                    ? "N/A"
+                    : String.format(Locale.ROOT, "%.1f %s",
+                            statistics.calculateAverageScore(gameName), best.getScoreUnit());
+            int row = i + 1;
+            table.add(tableLabel(gameName, false), 0, row);
+            table.add(tableLabel(Integer.toString(gamesPlayed), false), 1, row);
+            table.add(tableLabel(averageScore, false), 2, row);
+        }
+
+        Button backButton = new Button("Back to games");
+        backButton.setPrefWidth(180);
+        backButton.setOnAction(event -> showHome());
+        content.getChildren().addAll(title, table, backButton);
+        return content;
+    }
+
+    private Label tableLabel(String text, boolean header) {
+        Label label = new Label(text);
+        label.setStyle(header
+                ? "-fx-font-weight: bold; -fx-text-fill: #1d2b45;"
+                : "-fx-text-fill: #58657a;");
+        return label;
     }
 
     private Button gameButton(String text, Supplier<BrainGame> gameFactory) {
