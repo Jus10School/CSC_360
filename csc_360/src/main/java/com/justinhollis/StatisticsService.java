@@ -41,6 +41,22 @@ public class StatisticsService {
     }
 
     /**
+     * Counts saved results for a named game.
+     *
+     * @param gameName game name to count
+     * @return the number of matching results
+     */
+    public int getGamesPlayed(String gameName) {
+        int count = 0;
+        for (GameResult result : resultRepository.getAllResults()) {
+            if (result.getGameName().equals(gameName)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
      * Gets the highest score, or the lowest score for Reaction Time.
      *
      * <p>Reaction Time scores are lower-is-better; all other games are

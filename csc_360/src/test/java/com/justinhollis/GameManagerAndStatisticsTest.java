@@ -69,6 +69,9 @@ class GameManagerAndStatisticsTest {
         assertEquals(250.0, statistics.calculateAverageScore("Reaction Time"));
         assertEquals(6.5, statistics.calculateAverageScore("Number Memory"));
         assertEquals(0.0, statistics.calculateAverageScore("Missing"));
+        assertEquals(2, statistics.getGamesPlayed("Reaction Time"));
+        assertEquals(2, statistics.getGamesPlayed("Number Memory"));
+        assertEquals(0, statistics.getGamesPlayed("Missing"));
         assertEquals(200.0, statistics.getPersonalBest("Reaction Time").getScore());
         assertEquals(8.0, statistics.getPersonalBest("Number Memory").getScore());
         assertNull(statistics.getPersonalBest("Missing"));
@@ -83,6 +86,7 @@ class GameManagerAndStatisticsTest {
         StatisticsService statistics = new StatisticsService(repository);
 
         assertEquals(2.0, statistics.calculateAverageScore("Number Memory"));
+        assertEquals(1, statistics.getGamesPlayed("Number Memory"));
         assertEquals(2.0, statistics.getPersonalBest("Number Memory").getScore());
         assertEquals(1, statistics.getTotalGamesPlayed());
 
@@ -90,6 +94,8 @@ class GameManagerAndStatisticsTest {
         repository.saveResult(new GameResult("Sequence Memory", 4.0, "points", 900L));
 
         assertEquals(4.0, statistics.calculateAverageScore("Number Memory"));
+        assertEquals(2, statistics.getGamesPlayed("Number Memory"));
+        assertEquals(1, statistics.getGamesPlayed("Sequence Memory"));
         assertEquals(6.0, statistics.getPersonalBest("Number Memory").getScore());
         assertEquals(4.0, statistics.getPersonalBest("Sequence Memory").getScore());
         assertEquals(3, statistics.getTotalGamesPlayed());

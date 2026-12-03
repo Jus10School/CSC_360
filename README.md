@@ -23,7 +23,8 @@ mvn javafx:run
 
 Choose one of the four game buttons to play. Each game replaces the content of
 the current window; it does not open a second window. Results are saved locally
-in `brain-games-results.tsv`.
+in `brain-games-results.tsv`. The **Statistics** button shows the number of plays
+and average score for each game.
 
 ## Application Architecture
 
