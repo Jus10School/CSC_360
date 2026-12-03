@@ -26,6 +26,11 @@ the current window; it does not open a second window. Results are saved locally
 in `brain-games-results.tsv`. The **Statistics** button shows the number of plays
 and average score for each game.
 
+On startup, choose a local player profile or create one. Each profile has its own
+results and statistics; the existing `brain-games-results.tsv` history is kept
+under **Default Player**. Profiles can be renamed or deleted from **Manage
+profiles**. Deleting a profile also deletes its local game history.
+
 ## Application Architecture
 
 The application is organized around a central `GameManager` that selects and runs the active game. All games implement the `BrainGame` interface, giving them a consistent way to start, detect completion, and return a `GameResult`.

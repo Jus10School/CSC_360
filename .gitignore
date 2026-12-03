@@ -1,2 +1,4 @@
 csc_360/target
 /brain-games-results.tsv
+/brain-games-results-*.tsv
+/brain-games-profiles.tsv
