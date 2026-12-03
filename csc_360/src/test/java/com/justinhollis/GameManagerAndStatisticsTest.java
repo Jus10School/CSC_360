@@ -22,6 +22,9 @@ class GameManagerAndStatisticsTest {
         assertEquals(1, manager.getGameHistory().size());
         assertEquals(1, repository.results.size());
 
+        manager.cancelGame();
+        assertThrows(IllegalStateException.class, manager::cancelGame);
+        manager.startGame(game);
         game.complete = true;
         manager.endGame();
 

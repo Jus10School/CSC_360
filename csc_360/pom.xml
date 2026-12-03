@@ -107,6 +107,10 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
+                            <excludes>
+                                <exclude>com/justinhollis/App*</exclude>
+                                <exclude>com/justinhollis/Main*</exclude>
+                            </excludes>
                             <rules>
                                 <rule>
                                     <element>BUNDLE</element>

@@ -1,15 +1,15 @@
 package com.justinhollis;
 
-import java.util.concurrent.ThreadLocalRandom;
-
 /**
- * Measures the time between a visual prompt and the player's Enter response.
+ * Measures the time between a visual prompt and the player's response.
  *
  * <p>The score is expressed in milliseconds. A lower score is better.</p>
  */
 public class ReactionTimeGame implements BrainGame {
     private long reactionTime;
     private long startedAt;
+    private boolean started;
+    private boolean responseWindowOpen;
     private boolean complete;
 
     /**
@@ -25,23 +25,28 @@ public class ReactionTimeGame implements BrainGame {
     /**
      * {@inheritDoc}
      *
-     * @throws IllegalStateException if the game was already started or completed,
-     *         or if waiting for the prompt is interrupted
+     * @throws IllegalStateException if the game was already started or completed
      */
     @Override
     public void startGame() {
-        if (startedAt != 0L || complete) {
+        if (started || complete) {
             throw new IllegalStateException("This game has already been started.");
         }
-        System.out.println("Wait for the signal...");
-        try {
-            Thread.sleep(ThreadLocalRandom.current().nextLong(1500L, 3501L));
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Reaction game was interrupted.", exception);
+        started = true;
+    }
+
+    /**
+     * Marks the moment when the player may respond to the reaction prompt.
+     *
+     * @throws IllegalStateException if the game has not started, the prompt is
+     *         already active, or the game is complete
+     */
+    public void beginResponseWindow() {
+        if (!started || responseWindowOpen || complete) {
+            throw new IllegalStateException("The reaction prompt cannot be started now.");
         }
+        responseWindowOpen = true;
         startedAt = System.nanoTime();
-        System.out.println("Press Enter now!");
     }
 
     /**
@@ -51,7 +56,7 @@ public class ReactionTimeGame implements BrainGame {
      *         already recorded
      */
     public void recordResponse() {
-        if (startedAt == 0L || complete) {
+        if (!responseWindowOpen || complete) {
             throw new IllegalStateException("The game is not waiting for a response.");
         }
         reactionTime = (System.nanoTime() - startedAt) / 1_000_000L;

@@ -70,6 +70,18 @@ public class GameManager {
     }
 
     /**
+     * Cancels the active game without saving a result.
+     *
+     * @throws IllegalStateException if there is no active game
+     */
+    public void cancelGame() {
+        if (currentGame == null) {
+            throw new IllegalStateException("There is no active game.");
+        }
+        currentGame = null;
+    }
+
+    /**
      * Gets a copy of the result history.
      *
      * @return a new list containing all loaded and newly saved results

@@ -13,6 +13,18 @@ The application includes the following games:
 
 During a game, the application tracks the player's score, score unit, duration, and date played. Results are stored locally and can be used to calculate average scores, personal bests, and the total number of games played.
 
+## Running the Application
+
+Run the JavaFX application from the `csc_360` directory:
+
+```sh
+mvn javafx:run
+```
+
+Choose one of the four game buttons to play. Each game replaces the content of
+the current window; it does not open a second window. Results are saved locally
+in `brain-games-results.tsv`.
+
 ## Application Architecture
 
 The application is organized around a central `GameManager` that selects and runs the active game. All games implement the `BrainGame` interface, giving them a consistent way to start, detect completion, and return a `GameResult`.

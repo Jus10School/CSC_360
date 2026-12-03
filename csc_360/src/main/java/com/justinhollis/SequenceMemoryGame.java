@@ -28,10 +28,10 @@ public class SequenceMemoryGame implements BrainGame {
     }
 
     /**
-     * Starts or advances a round and displays the sequence.
+     * Starts or advances a round and generates the sequence.
      *
-     * @throws IllegalStateException if an answer is still pending, the game is
-     *         complete, or the display sequence is interrupted
+     * @throws IllegalStateException if an answer is still pending or the game
+     *         is complete
      */
     @Override
     public void startGame() {
@@ -45,18 +45,19 @@ public class SequenceMemoryGame implements BrainGame {
         if (startedAt == 0L) {
             startedAt = System.nanoTime();
         }
-        System.out.println("Memorize the numbers in order:");
-        try {
-            for (int number : sequence) {
-                System.out.println(number);
-                System.out.flush();
-                Thread.sleep(1000L);
-            }
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Sequence memory game was interrupted.", exception);
+    }
+
+    /**
+     * Gets the sequence for the current round.
+     *
+     * @return a copy of the sequence to memorize
+     * @throws IllegalStateException if no sequence is awaiting an answer
+     */
+    public List<Integer> getCurrentSequence() {
+        if (sequence == null || complete) {
+            throw new IllegalStateException("There is no sequence to memorize.");
         }
-        System.out.print("\n".repeat(20));
+        return new ArrayList<>(sequence);
     }
 
     /**
