@@ -74,8 +74,13 @@ public class App extends Application {
         stage.show();
     }
 
+    /**
+     * Stops the application and cancels any active reaction-time transition.
+     *
+     * @throws Exception if the application cannot complete shutdown
+     */
     @Override
-    public void stop() {
+    public void stop() throws Exception {
         stopTransition();
     }
 
